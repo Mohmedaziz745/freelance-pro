@@ -1,0 +1,11 @@
+$kind: http-request
+name: '05 – Get WSDL'
+order: 5000
+method: GET
+url: '{{payment}}/ws/payment.wsdl'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('WSDL reachable (200)', () => pm.response.to.have.status(200));
+      pm.test('Response is WSDL XML', () => pm.expect(pm.response.text()).to.include('definitions'));

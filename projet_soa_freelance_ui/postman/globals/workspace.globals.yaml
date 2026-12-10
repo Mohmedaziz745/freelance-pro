@@ -1,0 +1,11 @@
+name: Globals
+values:
+  - key: base
+    value: 'http://localhost:8080'
+    enabled: true
+  - key: payment
+    value: 'http://localhost:8083'
+    enabled: true
+  - key: clientId
+    value: '1'
+    enabled: true

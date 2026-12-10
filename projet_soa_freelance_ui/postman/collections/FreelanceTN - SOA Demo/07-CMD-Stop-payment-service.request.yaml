@@ -1,0 +1,18 @@
+$kind: http-request
+name: '07 – [CMD] docker stop payment-service'
+description: |-
+  MANUAL STEP: Run the following command in your terminal BEFORE sending this request:
+
+    docker stop payment-service
+
+  Wait ~4 seconds. The health check below is expected to fail (connection refused) — that is correct.
+order: 7000
+method: GET
+url: '{{payment}}/actuator/health'
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      console.warn('=== MANUAL ACTION REQUIRED ===');
+      console.warn('Run in your terminal: docker stop payment-service');
+      console.warn('Then wait ~4 seconds before this request runs.');

@@ -1,0 +1,22 @@
+# Secrets - never commit .env
+.env
+
+# Maven build outputs
+**/target/
+**/!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker override
+docker-compose.override.yml

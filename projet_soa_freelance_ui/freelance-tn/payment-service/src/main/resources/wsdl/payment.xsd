@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://freelance.tn/payment/v1"
+           targetNamespace="http://freelance.tn/payment/v1"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="CurrencyType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="TND"/>
+      <xs:enumeration value="EUR"/>
+      <xs:enumeration value="USD"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RibType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{20}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PaymentStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PENDING"/>
+      <xs:enumeration value="COMPLETED"/>
+      <xs:enumeration value="FAILED"/>
+      <xs:enumeration value="REFUNDED"/>
+      <xs:enumeration value="PAYMENT_PENDING"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="PaymentRequest">
+    <xs:sequence>
+      <xs:element name="missionId"     type="xs:string"          minOccurs="1"/>
+      <xs:element name="propositionId" type="xs:string"          minOccurs="1"/>
+      <xs:element name="amount"        type="xs:decimal"         minOccurs="1"/>
+      <xs:element name="currency"      type="tns:CurrencyType"   minOccurs="1"/>
+      <xs:element name="payerRib"      type="tns:RibType"        minOccurs="1"/>
+      <xs:element name="payeeRib"      type="tns:RibType"        minOccurs="1"/>
+      <xs:element name="description"   type="xs:string"          minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PaymentResponse">
+    <xs:sequence>
+      <xs:element name="paymentId"    type="xs:string"               minOccurs="1"/>
+      <xs:element name="status"       type="tns:PaymentStatusType"   minOccurs="1"/>
+      <xs:element name="message"      type="xs:string"               minOccurs="0"/>
+      <xs:element name="fees"         type="xs:decimal"              minOccurs="0"/>
+      <xs:element name="processedAt"  type="xs:dateTime"             minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GetPaymentStatusRequest">
+    <xs:sequence>
+      <xs:element name="paymentId" type="xs:string" minOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GetPaymentStatusResponse">
+    <xs:sequence>
+      <xs:element name="paymentId"  type="xs:string"               minOccurs="1"/>
+      <xs:element name="status"     type="tns:PaymentStatusType"   minOccurs="1"/>
+      <xs:element name="amount"     type="xs:decimal"              minOccurs="0"/>
+      <xs:element name="currency"   type="tns:CurrencyType"        minOccurs="0"/>
+      <xs:element name="updatedAt"  type="xs:dateTime"             minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RefundRequest">
+    <xs:sequence>
+      <xs:element name="paymentId" type="xs:string"  minOccurs="1"/>
+      <xs:element name="reason"    type="xs:string"  minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RefundResponse">
+    <xs:sequence>
+      <xs:element name="refundId"   type="xs:string"               minOccurs="1"/>
+      <xs:element name="paymentId"  type="xs:string"               minOccurs="1"/>
+      <xs:element name="status"     type="tns:PaymentStatusType"   minOccurs="1"/>
+      <xs:element name="message"    type="xs:string"               minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="InsufficientFaultDetail">
+    <xs:sequence>
+      <xs:element name="code"    type="xs:string"/>
+      <xs:element name="message" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="InvalidRibFaultDetail">
+    <xs:sequence>
+      <xs:element name="rib"     type="xs:string"/>
+      <xs:element name="message" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="InitiatePaymentRequest"   type="tns:PaymentRequest"/>
+  <xs:element name="InitiatePaymentResponse"  type="tns:PaymentResponse"/>
+  <xs:element name="GetPaymentStatusRequest"  type="tns:GetPaymentStatusRequest"/>
+  <xs:element name="GetPaymentStatusResponse" type="tns:GetPaymentStatusResponse"/>
+  <xs:element name="RefundPaymentRequest"     type="tns:RefundRequest"/>
+  <xs:element name="RefundPaymentResponse"    type="tns:RefundResponse"/>
+  <xs:element name="InsufficientFundsFault"   type="tns:InsufficientFaultDetail"/>
+  <xs:element name="InvalidRibFault"          type="tns:InvalidRibFaultDetail"/>
+
+</xs:schema>

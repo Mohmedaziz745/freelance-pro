@@ -1,0 +1,24 @@
+$kind: http-request
+name: '04 – Submit Proposition'
+order: 4000
+method: POST
+url: '{{gateway}}/api/v1/missions/{{missionId}}/propositions'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "freelancerId": "{{freelancerId}}",
+      "freelancerName": "Ahmed Dev",
+      "amount": 7500,
+      "coverLetter": "5 ans experience Java Spring Boot"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.collectionVariables.set('propositionId', body.id);
+      pm.test('propositionId saved', () => pm.expect(body.id).to.not.be.empty);

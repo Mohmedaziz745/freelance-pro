@@ -1,0 +1,251 @@
+version: "3.9"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# FreelanceTN – SOA Microservices Platform
+# Start everything:  docker compose up
+# ═══════════════════════════════════════════════════════════════════════════════
+
+networks:
+  freelance-net:
+    driver: bridge
+
+volumes:
+  mission-db-data:
+  matching-db-data:
+  payment-db-data:
+  rabbitmq-data:
+
+x-postgres-common: &postgres-common
+  image: postgres:16-alpine
+  restart: unless-stopped
+  networks:
+    - freelance-net
+  environment:
+    POSTGRES_USER:     ${POSTGRES_USER}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+services:
+
+  # ── Databases ──────────────────────────────────────────────────────────────
+
+  mission-db:
+    <<: *postgres-common
+    container_name: mission-db
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB:       ${MISSION_DB_NAME}
+    volumes:
+      - mission-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${MISSION_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  matching-db:
+    <<: *postgres-common
+    container_name: matching-db
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB:       ${MATCHING_DB_NAME}
+    volumes:
+      - matching-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${MATCHING_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  payment-db:
+    <<: *postgres-common
+    container_name: payment-db
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB:       ${PAYMENT_DB_NAME}
+    volumes:
+      - payment-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${PAYMENT_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── RabbitMQ (bonus – async messaging) ────────────────────────────────────
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: rabbitmq
+    restart: unless-stopped
+    networks:
+      - freelance-net
+    ports:
+      - "5672:5672"
+      - "15672:15672"     # management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 20s
+      timeout: 15s
+      retries: 10
+      start_period: 60s
+
+  # ── matching-service (gRPC) ────────────────────────────────────────────────
+
+  matching-service:
+    build:
+      context: ./matching-service
+      dockerfile: Dockerfile
+    container_name: matching-service
+    restart: unless-stopped
+    networks:
+      - freelance-net
+    ports:
+      - "8082:8082"     # HTTP actuator
+      - "9090:9090"     # gRPC
+    environment:
+      MATCHING_DB_URL:            ${MATCHING_DB_URL}
+      POSTGRES_USER:              ${POSTGRES_USER}
+      POSTGRES_PASSWORD:          ${POSTGRES_PASSWORD}
+      MATCHING_HTTP_PORT:         8082
+      MATCHING_SERVICE_GRPC_PORT: ${MATCHING_SERVICE_GRPC_PORT:-9090}
+      RABBITMQ_HOST:             ${RABBITMQ_HOST}
+      RABBITMQ_PORT:             ${RABBITMQ_PORT}
+      RABBITMQ_USER:             ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD:         ${RABBITMQ_PASSWORD}
+    depends_on:
+      matching-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health | grep -q UP"]
+      interval: 20s
+      timeout: 15s
+      retries: 10
+      start_period: 90s
+
+  # ── payment-service (SOAP) ─────────────────────────────────────────────────
+
+  payment-service:
+    build:
+      context: ./payment-service
+      dockerfile: Dockerfile
+    container_name: payment-service
+    restart: unless-stopped
+    networks:
+      - freelance-net
+    ports:
+      - "${PAYMENT_SERVICE_PORT:-8083}:8083"
+    environment:
+      PAYMENT_DB_URL:    ${PAYMENT_DB_URL}
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PAYMENT_SERVICE_PORT: ${PAYMENT_SERVICE_PORT:-8083}
+    depends_on:
+      payment-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health | grep -q UP"]
+      interval: 20s
+      timeout: 15s
+      retries: 10
+      start_period: 90s
+
+  # ── mission-service (REST) ─────────────────────────────────────────────────
+
+  mission-service:
+    build:
+      context: ./mission-service
+      dockerfile: Dockerfile
+    container_name: mission-service
+    restart: unless-stopped
+    networks:
+      - freelance-net
+    ports:
+      - "${MISSION_SERVICE_PORT:-8081}:8081"
+    environment:
+      MISSION_DB_URL:          ${MISSION_DB_URL}
+      POSTGRES_USER:           ${POSTGRES_USER}
+      POSTGRES_PASSWORD:       ${POSTGRES_PASSWORD}
+      MISSION_SERVICE_PORT:    ${MISSION_SERVICE_PORT:-8081}
+      MATCHING_SERVICE_ADDRESS: ${MATCHING_SERVICE_ADDRESS}
+      PAYMENT_SERVICE_URL:     ${PAYMENT_SERVICE_URL}
+      GRPC_DEADLINE_SECONDS:   ${GRPC_DEADLINE_SECONDS:-2}
+      RABBITMQ_HOST:           ${RABBITMQ_HOST}
+      RABBITMQ_PORT:           ${RABBITMQ_PORT}
+      RABBITMQ_USER:           ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD:       ${RABBITMQ_PASSWORD}
+    depends_on:
+      mission-db:
+        condition: service_healthy
+      matching-service:
+        condition: service_healthy
+      payment-service:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health | grep -q UP"]
+      interval: 20s
+      timeout: 15s
+      retries: 10
+      start_period: 120s
+
+  # ── api-gateway (Spring Cloud Gateway) ────────────────────────────────────
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    restart: unless-stopped
+    networks:
+      - freelance-net
+    ports:
+      - "${API_GATEWAY_PORT:-8080}:8080"
+    environment:
+      API_GATEWAY_PORT:      ${API_GATEWAY_PORT:-8080}
+      MISSION_SERVICE_HOST:  mission-service
+      MISSION_SERVICE_PORT:  ${MISSION_SERVICE_PORT:-8081}
+      PAYMENT_SERVICE_HOST:  payment-service
+      PAYMENT_SERVICE_PORT:  ${PAYMENT_SERVICE_PORT:-8083}
+    depends_on:
+      mission-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+
+  # ── frontend (interactive SOA control center) ─────────────────────────────
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    restart: unless-stopped
+    networks:
+      - freelance-net
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/ >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,27 @@
+$kind: http-request
+name: '10 – [CMD] docker start payment-service'
+description: |-
+  MANUAL STEP: Run the following command in your terminal BEFORE sending this request:
+
+    docker start payment-service
+
+  Wait ~10–15 seconds for the container to restart fully.
+  This request verifies the payment-service is healthy again.
+  The scheduler will automatically retry PAYMENT_PENDING payments within ~2 minutes.
+order: 10000
+method: GET
+url: '{{payment}}/actuator/health'
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      console.log('=== MANUAL ACTION REQUIRED ===');
+      console.log('Run in terminal: docker start payment-service');
+      console.log('Wait ~10-15 seconds, then send this request.');
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('payment-service is UP', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test('Health status UP', () => pm.expect(body.status).to.equal('UP'));
+      console.log('Scheduler will retry PAYMENT_PENDING within ~2 min.');

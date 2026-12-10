@@ -1,0 +1,32 @@
+$kind: http-request
+name: '11 – SOAP Fault test'
+order: 11000
+method: POST
+url: '{{payment}}/ws'
+headers:
+  Content-Type: 'text/xml;charset=UTF-8'
+  SOAPAction: '""'
+body:
+  type: xml
+  content: |-
+    <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                      xmlns:pay="http://freelance.tn/payment/v1">
+       <soapenv:Header/>
+       <soapenv:Body>
+          <pay:InitiatePaymentRequest>
+             <pay:missionId>fault-test</pay:missionId>
+             <pay:propositionId>prop-fault</pay:propositionId>
+             <pay:amount>500.00</pay:amount>
+             <pay:currency>TND</pay:currency>
+             <pay:payerRib>INVALID_RIB_FORMAT</pay:payerRib>
+             <pay:payeeRib>09876543210987654321</pay:payeeRib>
+          </pay:InitiatePaymentRequest>
+       </soapenv:Body>
+    </soapenv:Envelope>
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('SOAP Fault (500)', () => pm.response.to.have.status(500));
+      pm.test('Response contains Fault', () => pm.expect(pm.response.text()).to.include('Fault'));
+      pm.test('Fault is INVALID_RIB', () => pm.expect(pm.response.text()).to.include('INVALID_RIB'));

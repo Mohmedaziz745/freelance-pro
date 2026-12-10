@@ -1,0 +1,16 @@
+$kind: grpc-request
+name: '12 – gRPC MatchFreelancers'
+order: 12000
+url: 'localhost:9090'
+methodPath: 'tn.freelance.matching.v1.MatchingService/MatchFreelancers'
+schema:
+  source: file
+  location: 'C:/Users/azizr/Desktop/projet_soa_freelance_ui_final/projet_soa_freelance_ui/freelance-tn/contracts/matching.proto'
+message:
+  type: json
+  content: |-
+    {
+      "mission_id": "mission-1",
+      "required_skills": ["Java", "Docker", "Spring"],
+      "max_results": 5
+    }

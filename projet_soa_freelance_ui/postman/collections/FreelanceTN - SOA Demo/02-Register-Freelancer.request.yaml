@@ -1,0 +1,44 @@
+$kind: http-request
+name: '02 – Register Freelancer'
+order: 2000
+method: POST
+url: '{{gateway}}/api/v1/freelancers'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Ahmed Dev",
+      "email": "ahmed@dev.tn",
+      "skills": ["Java", "Spring Boot", "Docker"]
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      pm.sendRequest({
+          url: pm.collectionVariables.get('gateway') + '/api/v1/freelancers',
+          method: 'POST',
+          header: { 'Content-Type': 'application/json' },
+          body: {
+              mode: 'raw',
+              raw: JSON.stringify({
+                  name: 'Sara Cloud',
+                  email: 'sara@cloud.tn',
+                  skills: ['Docker', 'Kubernetes', 'Java', 'Spring Boot']
+              })
+          }
+      }, function(err, res) {
+          if (!err && res.code === 201) {
+              pm.collectionVariables.set('freelancerId2', res.json().freelancerId);
+              console.log('Freelancer 2 (Sara) registered:', res.json().freelancerId);
+          }
+      });
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.collectionVariables.set('freelancerId', body.freelancerId);
+      pm.test('freelancerId saved', () => pm.expect(body.freelancerId).to.not.be.empty);

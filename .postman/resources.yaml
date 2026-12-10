@@ -1,0 +1,17 @@
+# Use this workspace to collaborate
+workspace:
+  id: 24daaa86-6d81-4054-a882-c81fdeaab580
+
+localResources:
+  collections:
+    - ../projet_soa_freelance_ui/freelance-tn/postman/FreelanceTN.postman_collection.json
+  specs:
+    - ../projet_soa_freelance_ui/freelance-tn/contracts/matching.proto
+    - ../projet_soa_freelance_ui/freelance-tn/matching-service/src/main/proto/tn/freelance/matching/v1/matching.proto
+    - ../projet_soa_freelance_ui/freelance-tn/mission-service/src/main/proto/tn/freelance/matching/v1/matching.proto
+    - ./../C:/Users/azizr/Desktop/projet_soa_freelance_ui_final/projet_soa_freelance_ui/freelance-tn/contracts/matching.proto
+    - ./../C:/Users/azizr/Desktop/projet_soa_freelance_ui_final/projet_soa_freelance_ui/freelance-tn/matching-service/src/main/proto/tn/freelance/matching/v1/matching.proto
+resourceNameMappings:
+  specs:
+    - ../projet_soa_freelance_ui/freelance-tn/contracts/matching.proto: matching.proto
+    - ../projet_soa_freelance_ui/freelance-tn/matching-service/src/main/proto/tn/freelance/matching/v1/matching.proto: matching.proto

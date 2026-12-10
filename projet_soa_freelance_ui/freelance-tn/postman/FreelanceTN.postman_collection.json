@@ -1,0 +1,414 @@
+{
+  "info": {
+    "name": "FreelanceTN – SOA Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete test collection for the FreelanceTN microservices platform"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "payment",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "clientId",
+      "value": ""
+    },
+    {
+      "key": "missionId",
+      "value": ""
+    },
+    {
+      "key": "propositionId",
+      "value": ""
+    },
+    {
+      "key": "paymentId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1-clients(REST)",
+      "item": [
+        {
+          "name": "POST Create Client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('clientId', body.id);",
+                  "pm.test('Has Location header', () => pm.response.to.have.header('Location'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/api/v1/clients",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Acme Solutions\",\n  \"email\": \"acme@solutions.tn\",\n  \"company\": \"Acme Corp\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET All Clients",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/v1/clients"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Freelancers (gRPC facade)",
+      "item": [
+        {
+          "name": "POST Register Freelancer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('Has freelancerId', () => pm.expect(body.freelancerId).to.not.be.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/api/v1/freelancers",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ahmed Ben Salah\",\n  \"email\": \"ahmed@freelancer.tn\",\n  \"skills\": [\"Java\",\"Spring Boot\",\"Docker\",\"Kubernetes\"]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Missions",
+      "item": [
+        {
+          "name": "POST Create Mission (triggers gRPC to matching-service)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('missionId', body.id);",
+                  "pm.test('Has suggestedFreelancers array', () => pm.expect(body.suggestedFreelancers).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/api/v1/missions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Java Backend Developer Needed\",\n  \"description\": \"Build REST APIs with Spring Boot 3\",\n  \"budget\": 8000.000,\n  \"clientId\": \"{{clientId}}\",\n  \"requiredSkills\": [\"Java\",\"Spring Boot\",\"Docker\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "GET All Missions",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/v1/missions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Propositions",
+      "item": [
+        {
+          "name": "POST Submit Proposition",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('propositionId', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/api/v1/missions/{{missionId}}/propositions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"freelancerId\": \"replace-with-real-id\",\n  \"freelancerName\": \"Ahmed Ben Salah\",\n  \"amount\": 7500.000,\n  \"coverLetter\": \"I have 5 years of Java/Spring Boot experience.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH Accept Proposition (triggers SOAP to payment-service)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('paymentId', body.paymentId);",
+                  "pm.test('Has paymentId', () => pm.expect(body.paymentId).to.not.be.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "url": "{{gateway}}/api/v1/propositions/{{propositionId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACCEPTED\",\n  \"payerRib\": \"12345678901234567890\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - SOAP Direct (payment-service)",
+      "item": [
+        {
+          "name": "SOAP GetPaymentStatus",
+          "request": {
+            "method": "POST",
+            "url": "{{payment}}/ws",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml;charset=UTF-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": ""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:pay=\"http://freelance.tn/payment/v1\">\n   <soapenv:Body>\n      <pay:GetPaymentStatusRequest>\n         <pay:paymentId>{{paymentId}}</pay:paymentId>\n      </pay:GetPaymentStatusRequest>\n   </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          }
+        },
+        {
+          "name": "SOAP InvalidRib – triggers SOAP Fault",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 500 (SOAP Fault)', () => pm.response.to.have.status(500));",
+                  "pm.test('Contains SOAP Fault', () => pm.expect(pm.response.text()).to.include('Fault'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{payment}}/ws",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml;charset=UTF-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": ""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:pay=\"http://freelance.tn/payment/v1\">\n   <soapenv:Body>\n      <pay:InitiatePaymentRequest>\n         <pay:missionId>fault-test</pay:missionId>\n         <pay:propositionId>prop-fault</pay:propositionId>\n         <pay:amount>500.000</pay:amount>\n         <pay:currency>TND</pay:currency>\n         <pay:payerRib>INVALID_RIB_FORMAT</pay:payerRib>\n         <pay:payeeRib>09876543210987654321</pay:payeeRib>\n      </pay:InitiatePaymentRequest>\n   </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Resilience Demo",
+      "item": [
+        {
+          "name": "Accept Proposition with payment-service DOWN (circuit breaker demo)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Run: docker stop payment-service BEFORE sending this request"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 – fallback active', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('paymentStatus is PAYMENT_PENDING', () => pm.expect(body.paymentStatus).to.equal('PAYMENT_PENDING'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "url": "{{gateway}}/api/v1/propositions/{{propositionId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACCEPTED\",\n  \"payerRib\": \"12345678901234567890\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 - Dashboard (UI in Postman)",
+      "description": "Click Send, then open the **Visualize** tab in the response pane to see the UI (cards, icons, status badges). Uses the same variables as the other folders.",
+      "item": [
+        {
+          "name": "📊 Missions dashboard",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const T=`<style>\nbody{margin:0;padding:22px;background:#fbf8f3;color:#1b1f2a;font:14px/1.5 system-ui,Segoe UI,sans-serif}\nh1{font:700 26px Georgia,serif;margin:0 0 4px}h1 b{color:#d7391f}.sub{color:#6b7080;margin:0 0 18px}\n.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}.st{background:#fff;border:1px solid #e8e2d8;border-radius:14px;padding:12px 18px;min-width:130px}\n.st i{font-style:normal;font-size:22px}.st b{display:block;font:700 22px Georgia,serif}\n.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}\n.c{background:#fff;border:1px solid #e8e2d8;border-radius:16px;padding:16px}.c h3{margin:8px 0 4px;font:700 18px Georgia,serif}\n.top{display:flex;justify-content:space-between;align-items:center}.bd{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;text-transform:uppercase}\n.OPEN,.ACCEPTED,.COMPLETED,.up{color:#15803d}.IN_PROGRESS,.PENDING,.PAYMENT_PENDING{color:#b45309}.REJECTED,.FAILED,.CANCELLED,.down{color:#b91c1c}\n.m{color:#6b7080}.sk span{display:inline-block;background:#eee8dc;border-radius:99px;padding:2px 10px;margin:6px 6px 0 0;font-size:12px;font-weight:600}\n.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:6px}.big{font-size:26px}\n</style><h1>Freelance<b>TN</b> · Missions</h1><p class=\"sub\">Live from the api-gateway</p>\n<div class=\"stats\"><div class=\"st\"><i>💼</i><b>{{total}}</b>missions</div><div class=\"st\"><i>🟢</i><b>{{open}}</b>open now</div><div class=\"st\"><i>💰</i><b>{{budget}}</b>TND posted</div></div>\n<div class=\"g\">{{#each missions}}<div class=\"c\"><div class=\"top\"><span class=\"bd {{cls}}\">{{status}}</span><b>💰 {{budget}} TND</b></div><h3>{{title}}</h3><div class=\"m\">{{description}}</div><div class=\"sk\">{{#each skills}}<span>🛠 {{this}}</span>{{/each}}</div><div class=\"m\" style=\"margin-top:8px;font-size:12px\">🆔 {{id}}</div></div>{{else}}<p>No missions yet — run folder 3 first.</p>{{/each}}</div>`;",
+                  "if(pm.response.code!==200){pm.visualizer.set('<p style=\"font:16px system-ui;padding:20px\">⚠️ Got HTTP {{c}} — is the stack running and are the earlier steps done?</p>',{c:pm.response.code});return}",
+                  "const m=pm.response.json();",
+                  "pm.visualizer.set(T,{total:m.length,open:m.filter(x=>x.status==='OPEN').length,budget:m.reduce((a,x)=>a+Number(x.budget),0).toLocaleString('en'),",
+                  "missions:m.slice().reverse().map(x=>({id:String(x.id).slice(0,8),title:x.title,description:(x.description||'').slice(0,120),budget:Number(x.budget).toLocaleString('en'),status:String(x.status).replace('_',' '),cls:x.status,skills:x.requiredSkills||[]}))});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "All missions as cards. Open the Visualize tab.",
+            "url": {
+              "raw": "{{gateway}}/api/v1/missions"
+            }
+          }
+        },
+        {
+          "name": "📨 Proposals of the current mission",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const T=`<style>\nbody{margin:0;padding:22px;background:#fbf8f3;color:#1b1f2a;font:14px/1.5 system-ui,Segoe UI,sans-serif}\nh1{font:700 26px Georgia,serif;margin:0 0 4px}h1 b{color:#d7391f}.sub{color:#6b7080;margin:0 0 18px}\n.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}.st{background:#fff;border:1px solid #e8e2d8;border-radius:14px;padding:12px 18px;min-width:130px}\n.st i{font-style:normal;font-size:22px}.st b{display:block;font:700 22px Georgia,serif}\n.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}\n.c{background:#fff;border:1px solid #e8e2d8;border-radius:16px;padding:16px}.c h3{margin:8px 0 4px;font:700 18px Georgia,serif}\n.top{display:flex;justify-content:space-between;align-items:center}.bd{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;text-transform:uppercase}\n.OPEN,.ACCEPTED,.COMPLETED,.up{color:#15803d}.IN_PROGRESS,.PENDING,.PAYMENT_PENDING{color:#b45309}.REJECTED,.FAILED,.CANCELLED,.down{color:#b91c1c}\n.m{color:#6b7080}.sk span{display:inline-block;background:#eee8dc;border-radius:99px;padding:2px 10px;margin:6px 6px 0 0;font-size:12px;font-weight:600}\n.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:6px}.big{font-size:26px}\n</style><h1>Freelance<b>TN</b> · Proposals</h1><p class=\"sub\">Mission {{mission}}</p>\n<div class=\"stats\"><div class=\"st\"><i>📨</i><b>{{count}}</b>proposals</div><div class=\"st\"><i>✅</i><b>{{accepted}}</b>accepted</div></div>\n<div class=\"g\">{{#each items}}<div class=\"c\"><div class=\"top\"><span class=\"bd {{cls}}\">{{status}}</span><b>💰 {{amount}} TND</b></div><h3>👤 {{name}}</h3><div class=\"m\">{{letter}}</div>{{#if pay}}<p><span class=\"bd {{paycls}}\">💳 {{pay}}</span></p>{{/if}}</div>{{else}}<p>No proposals yet — run folder 4 first.</p>{{/each}}</div>`;",
+                  "if(pm.response.code!==200){pm.visualizer.set('<p style=\"font:16px system-ui;padding:20px\">⚠️ Got HTTP {{c}} — is the stack running and are the earlier steps done?</p>',{c:pm.response.code});return}",
+                  "const p=pm.response.json();",
+                  "pm.visualizer.set(T,{mission:String(pm.variables.get('missionId')).slice(0,8),count:p.length,accepted:p.filter(x=>x.status==='ACCEPTED').length,",
+                  "items:p.map(x=>({name:x.freelancerName||x.freelancerId,amount:Number(x.amount).toLocaleString('en'),status:x.status,cls:x.status,letter:x.coverLetter||'',",
+                  "pay:x.paymentStatus&&x.paymentStatus!=='NONE'?String(x.paymentStatus).replace('_',' '):'',paycls:x.paymentStatus}))});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Needs {{missionId}} (set by folder 3). Open the Visualize tab.",
+            "url": {
+              "raw": "{{gateway}}/api/v1/missions/{{missionId}}/propositions"
+            }
+          }
+        },
+        {
+          "name": "🟢 Platform status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const T=`<style>\nbody{margin:0;padding:22px;background:#fbf8f3;color:#1b1f2a;font:14px/1.5 system-ui,Segoe UI,sans-serif}\nh1{font:700 26px Georgia,serif;margin:0 0 4px}h1 b{color:#d7391f}.sub{color:#6b7080;margin:0 0 18px}\n.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}.st{background:#fff;border:1px solid #e8e2d8;border-radius:14px;padding:12px 18px;min-width:130px}\n.st i{font-style:normal;font-size:22px}.st b{display:block;font:700 22px Georgia,serif}\n.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}\n.c{background:#fff;border:1px solid #e8e2d8;border-radius:16px;padding:16px}.c h3{margin:8px 0 4px;font:700 18px Georgia,serif}\n.top{display:flex;justify-content:space-between;align-items:center}.bd{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;text-transform:uppercase}\n.OPEN,.ACCEPTED,.COMPLETED,.up{color:#15803d}.IN_PROGRESS,.PENDING,.PAYMENT_PENDING{color:#b45309}.REJECTED,.FAILED,.CANCELLED,.down{color:#b91c1c}\n.m{color:#6b7080}.sk span{display:inline-block;background:#eee8dc;border-radius:99px;padding:2px 10px;margin:6px 6px 0 0;font-size:12px;font-weight:600}\n.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:6px}.big{font-size:26px}\n</style><h1>Freelance<b>TN</b> · Platform status</h1><p class=\"sub\">{{count}} of 4 services online</p>\n<div class=\"g\">{{#each services}}<div class=\"c {{cls}}\"><span class=\"big\">{{icon}}</span><h3>{{name}}</h3><div class=\"m\">{{proto}}</div><p><b class=\"{{cls}}\"><span class=\"dot\"></span>{{label}}</b></p></div>{{/each}}</div>`;",
+                  "if(pm.response.code!==200){pm.visualizer.set('<p style=\"font:16px system-ui;padding:20px\">⚠️ Got HTTP {{c}} — is the stack running and are the earlier steps done?</p>',{c:pm.response.code});return}",
+                  "const S=[['api-gateway','🚪','HTTP :8080'],['mission-service','📋','REST :8081','http://localhost:8081/actuator/health'],['matching-service','⚡','gRPC :9090','http://localhost:8082/actuator/health'],['payment-service','💳','SOAP :8083',pm.variables.replaceIn('{{payment}}')+'/actuator/health']];",
+                  "const out=[];let up0=false;try{up0=pm.response.code===200&&pm.response.json().status==='UP'}catch(e){}",
+                  "out[0]={name:S[0][0],icon:S[0][1],proto:S[0][2],up:up0};let n=3;",
+                  "function draw(){pm.visualizer.set(T,{count:out.filter(o=>o.up).length,services:out.map(o=>Object.assign({},o,{label:o.up?'ONLINE':'OFFLINE',cls:o.up?'up':'down'}))})}",
+                  "S.slice(1).forEach((s,i)=>pm.sendRequest({url:s[3],timeout:2500},(e,r)=>{let up=false;try{up=!e&&r.code===200&&r.json().status==='UP'}catch(x){}out[i+1]={name:s[0],icon:s[1],proto:s[2],up:up};if(--n===0)draw()}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Checks gateway, mission, matching and payment health on localhost. Open the Visualize tab.",
+            "url": {
+              "raw": "{{gateway}}/actuator/health"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

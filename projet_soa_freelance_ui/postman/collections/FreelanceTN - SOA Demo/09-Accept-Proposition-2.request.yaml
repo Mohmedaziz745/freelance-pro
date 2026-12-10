@@ -1,0 +1,24 @@
+$kind: http-request
+name: '09 – Accept Proposition 2 (PAYMENT_PENDING)'
+order: 9000
+method: PATCH
+url: '{{gateway}}/api/v1/propositions/{{propositionId2}}'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "ACCEPTED",
+      "payerRib": "12345678901234567890"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 200 (circuit breaker)', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test('paymentStatus is PAYMENT_PENDING (fallback)', () => {
+          pm.expect(body.paymentStatus).to.equal('PAYMENT_PENDING');
+      });
+      console.log('Circuit breaker result -> paymentStatus:', body.paymentStatus);

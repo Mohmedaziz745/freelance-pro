@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2bdf4239-eea7-4433-8b23-26af8d0b4655
+
+localResources:
+  collections:
+    - ../freelance-tn/postman/FreelanceTN.postman_collection.json
+  specs:
+    - ../freelance-tn/contracts/matching.proto
+    - ../freelance-tn/matching-service/src/main/proto/tn/freelance/matching/v1/matching.proto
+    - ../freelance-tn/mission-service/src/main/proto/tn/freelance/matching/v1/matching.proto

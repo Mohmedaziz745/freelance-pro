@@ -1,0 +1,26 @@
+$kind: http-request
+name: '03 – Create Mission'
+order: 3000
+method: POST
+url: '{{gateway}}/api/v1/missions'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Dev Java Senior",
+      "description": "Mission 6 mois Spring Boot",
+      "budget": 8000,
+      "clientId": "{{clientId}}",
+      "requiredSkills": ["Java", "Docker", "Spring Boot"]
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.collectionVariables.set('missionId', body.id);
+      pm.test('missionId saved', () => pm.expect(body.id).to.not.be.empty);
+      pm.test('Has suggestedFreelancers', () => pm.expect(body.suggestedFreelancers).to.be.an('array'));

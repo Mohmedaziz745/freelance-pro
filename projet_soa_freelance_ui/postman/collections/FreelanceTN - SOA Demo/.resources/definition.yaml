@@ -1,0 +1,25 @@
+$kind: collection
+name: 'FreelanceTN – SOA Demo'
+description: |-
+  End-to-end SOA demo: REST → gRPC → SOAP → Circuit Breaker.
+  Run all 11 steps in sequence using the Collection Runner.
+  Steps 7 and 10 require a manual docker stop/start in your terminal first.
+variables:
+  - key: gateway
+    value: 'http://localhost:8080'
+  - key: payment
+    value: 'http://localhost:8083'
+  - key: clientId
+    value: ''
+  - key: freelancerId
+    value: ''
+  - key: freelancerId2
+    value: ''
+  - key: missionId
+    value: ''
+  - key: propositionId
+    value: ''
+  - key: propositionId2
+    value: ''
+  - key: paymentId
+    value: ''

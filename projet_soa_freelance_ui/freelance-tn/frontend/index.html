@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreelanceTN · Hire talent, get paid</title>
+<style>
+:root{--bg:#fbf8f3;--cd:#fff;--ink:#1b1f2a;--mu:#6b7080;--ln:#e8e2d8;--ac:#d7391f;--ac2:#0f766e;--ok:#15803d;--bad:#b91c1c;--wa:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--cd:#1c1f27;--ink:#eceae4;--mu:#9a9ead;--ln:#2d313c;--ac:#ff6a4d;--ac2:#2dd4bf;--ok:#4ade80;--bad:#f87171;--wa:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:ui-serif,Georgia,serif;line-height:1.1;margin:0}h2{font-size:30px;margin-bottom:6px}h3{font-size:19px}p{margin:0}a{color:inherit;text-decoration:none}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}.mu{color:var(--mu)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:62px}.logo{font:700 22px ui-serif,Georgia,serif;display:flex;gap:8px;align-items:center}.logo b{color:var(--ac)}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--ac);color:#fff;display:grid;place-items:center}.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav a.l{display:flex;gap:7px;align-items:center;padding:8px 12px;border-radius:99px;color:var(--mu);font-weight:600}.nav a.l:hover,.nav a.on{color:var(--ink);background:var(--ln)}
+.hd{width:9px;height:9px;border-radius:50%;background:var(--mu)}.hd.up{background:var(--ok)}.hd.part{background:var(--wa)}.hd.down{background:var(--bad)}
+@media(max-width:760px){.nav a.l span{display:none}}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 20px;border-radius:99px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.s{padding:6px 13px;font-size:13px}.btn.g{border-color:var(--ln);color:var(--bad)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 22px 40px}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.02em}.hero h1 em{color:var(--ac);font-style:italic}.hero p.lead{font-size:18px;color:var(--mu);margin:18px 0 26px;max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}.mock{position:relative;height:300px}
+.mock .c{position:absolute;background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:16px;box-shadow:0 14px 34px #0001;width:78%}
+.mock .c:nth-child(1){top:0;left:0;transform:rotate(-3deg)}.mock .c:nth-child(2){top:120px;right:0;transform:rotate(2.5deg)}
+.mock .row{display:flex;align-items:center;gap:10px}.bar{height:7px;border-radius:9px;background:var(--ln);margin-top:10px}.bar b{display:block;height:100%;border-radius:9px;background:var(--ac2)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.mock{display:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:10px 0 56px}
+.st{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.st .i{width:38px;height:38px;padding:9px;border-radius:12px;background:color-mix(in srgb,var(--ac2) 14%,transparent);color:var(--ac2)}.st b{display:block;font:700 24px ui-serif,Georgia,serif}
+section.sec{margin-bottom:56px}.sec>.hdr{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.mc,.fc{cursor:pointer;transition:.18s}.mc:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 10px 26px #0001}
+.step .i{width:46px;height:46px;padding:11px;border-radius:14px;background:var(--ink);color:var(--bg)}.step small{color:var(--ac);font-weight:700;letter-spacing:.06em}
+.top{display:flex;justify-content:space-between;align-items:center}.bg{color:var(--ac2)}
+.sk{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.sk span,.chip{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--ln);border:0;color:var(--ink);font-family:inherit}
+.chip{cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:8px 14px;font-size:14px}.chip:hover{background:var(--ac);color:#fff}
+.bd{font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:99px;border:1px solid currentColor;text-transform:uppercase;white-space:nowrap}
+.OPEN,.ACCEPTED,.COMPLETED,.MATCHED{color:var(--ok)}.IN_PROGRESS,.PAYMENT_PENDING,.PENDING{color:var(--wa)}.REJECTED,.FAILED,.CANCELLED{color:var(--bad)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px system-ui;font-style:normal;flex:none}
+.f{display:grid;gap:12px}.f label{font-weight:600;font-size:13px;display:grid;gap:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+.srch{position:relative;max-width:320px;width:100%}.srch .i{position:absolute;left:12px;top:11px;color:var(--mu)}.srch input{padding-left:38px;border-radius:99px}
+.pg{max-width:640px}.empty{padding:40px;text-align:center;color:var(--mu);border:1.5px dashed var(--ln);border-radius:18px;grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{display:flex;gap:14px;align-items:center}.tile .hd{width:13px;height:13px}
+dialog{border:1px solid var(--ln);border-radius:22px;background:var(--cd);color:var(--ink);width:min(720px,94vw);padding:26px;max-height:90vh;position:fixed}dialog::backdrop{background:#0009}
+.x{position:absolute;right:14px;top:14px;border:0;background:var(--ln);color:var(--ink);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+dialog h4{margin:22px 0 10px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu)}.pr{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--ln)}.pr .a{text-align:right;display:grid;gap:6px;justify-items:end;flex:none}
+.sg{display:flex;gap:10px;align-items:center;padding:6px 0}.sg div{flex:1}
+footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mu);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;transition:.3s;z-index:20;max-width:92vw;font-weight:600}#toast.show{transform:translate(-50%,0)}#toast.bad{background:var(--bad);color:#fff}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.7 3.5 5.7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M15 9.3A6 6 0 1 1 9.3 15M7.5 9h3"/></symbol>
+</defs></svg>
+<header class="nav"><div class="wrap"><a href="#home" class="logo"><i><svg class="i"><use href="#briefcase"/></svg></i>Freelance<b>TN</b></a>
+<nav><a class="l" data-v="home" href="#home"><svg class="i"><use href="#home"/></svg><span>Home</span></a><a class="l" data-v="missions" href="#missions"><svg class="i"><use href="#briefcase"/></svg><span>Missions</span></a><a class="l" data-v="freelancers" href="#freelancers"><svg class="i"><use href="#users"/></svg><span>Freelancers</span></a><a class="l" data-v="post" href="#post"><svg class="i"><use href="#plus"/></svg><span>Post a mission</span></a><a class="l" data-v="status" href="#status"><svg class="i"><use href="#activity"/></svg><span>Status</span><i class="hd" id="hd"></i></a></nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap"><span>© FreelanceTN · Made in Tunisia</span><span>REST · gRPC · SOAP · AMQP — behind one API gateway</span></div></footer>
+<dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),I=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+const N=n=>(+n||0).toLocaleString('en',{maximumFractionDigits:0}),lab=s=>String(s||'').replace('_',' ');
+let C={fl:{},mm:{}},M=[],CL=[],FQ='',HL={gateway:null,mission:null,matching:null,payment:null};
+try{C=JSON.parse(localStorage.ftn)||C}catch{}
+const save=()=>{try{localStorage.ftn=JSON.stringify(C)}catch{}};
+async function api(m,u,b){try{const r=await fetch(u,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});let j=null;try{j=await r.json()}catch{}return{ok:r.ok,st:r.status,j}}catch{return{ok:false,st:0,j:null}}}
+const err=r=>{const j=r.j||{};return r.st===0?'Cannot reach the server':j.errors?Object.values(j.errors).join(' · '):j.detail||'Error '+r.st};
+function toast(t,bad){const e=$('#toast');e.textContent=t;e.className='show'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',3600)}
+const av=n=>{n=n||'?';return`<i class="av" style="background:hsl(${[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%360} 50% 42%)">${E(n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</i>`};
+const sk=a=>`<div class="sk">${(a||[]).map(s=>`<span>${E(s)}</span>`).join('')}</div>`;
+const X=`<button class="x" onclick="$('#dlg').close()" aria-label="Close">${I('x')}</button>`;
+const mc=m=>`<article class="card mc" onclick="openM('${E(m.id)}')"><div class="top"><span class="bd ${E(m.status)}">${lab(m.status)}</span><b class="bg">${N(m.budget)} TND</b></div><h3>${E(m.title)}</h3><p class="mu">${E((m.description||'').slice(0,105))}</p>${sk(m.requiredSkills)}</article>`;
+const fc=f=>`<article class="card"><div class="top" style="justify-content:flex-start;gap:12px">${av(f.name)}<div><h3>${E(f.name)}</h3><span class="mu">${I('star').replace('class="i"','class="i" style="width:14px;height:14px;fill:var(--wa);stroke:var(--wa)"')} ${(+f.rating||0).toFixed(1)}</span></div></div>${f.email?`<p class="mu" style="display:flex;gap:7px;align-items:center">${I('mail')}${E(f.email)}</p>`:''}${f.skills?sk(f.skills):'<p class="mu">Profile loading…</p>'}</article>`;
+const ST=[['briefcase','Post a mission','Describe the work, the budget and the skills you need.','REST'],['zap','Instant matching','Freelancers are scored against your required skills.','gRPC · AMQP'],['send','Get proposals','Freelancers pitch with a price and a cover letter.','REST'],['shield','Pay securely','Accept a proposal and payment starts. If it is down, it retries.','SOAP']];
+const SKL=['Java','Spring Boot','Docker','Kubernetes','React','Python','DevOps','UI/UX'];
+const V={
+home(){const o=M.filter(m=>m.status==='OPEN').length,u=Object.values(HL).filter(Boolean).length;return`<section class="hero wrap"><div><h1>Hire great talent. <em>Get paid</em> without the chase.</h1><p class="lead">FreelanceTN matches Tunisian companies with freelancers who have the exact skills, then handles proposals and payment in one place.</p><div class="ctas"><a class="btn p" href="#post">${I('plus')}Post a mission</a><a class="btn" href="#missions">${I('search')}Browse missions</a></div></div>
+<div class="mock"><div class="c"><div class="row">${av('Sara Cloud')}<div><b>Sara Cloud</b><br><span class="mu">Docker · Kubernetes</span></div></div><div class="bar"><b style="width:92%"></b></div><small class="mu">92% match</small></div><div class="c"><div class="row">${av('Ahmed Dev')}<div><b>Ahmed Dev</b><br><span class="mu">Java · Spring Boot</span></div></div><div class="bar"><b style="width:78%"></b></div><small class="mu">78% match</small></div></div></section>
+<div class="wrap"><div class="stats"><div class="st">${I('briefcase')}<div><b>${M.length}</b>missions</div></div><div class="st">${I('zap')}<div><b>${o}</b>open now</div></div><div class="st">${I('coins')}<div><b>${N(M.reduce((a,m)=>a+ +m.budget,0))}</b>TND posted</div></div><div class="st">${I('server')}<div><b>${u}/4</b>services up</div></div></div>
+<section class="sec"><div class="hdr"><div><h2>How it works</h2><p class="mu">Four steps from idea to paid work.</p></div></div><div class="g">${ST.map((s,i)=>`<div class="card step">${I(s[0])}<small>STEP ${i+1} · ${s[3]}</small><h3>${s[1]}</h3><p class="mu">${s[2]}</p></div>`).join('')}</div></section>
+<section class="sec"><div class="hdr"><div><h2>Popular skills</h2></div></div><div style="display:flex;flex-wrap:wrap;gap:10px">${SKL.map(s=>`<button class="chip" onclick="FQ='${s}';location.hash='missions'">${I('code')}${s}</button>`).join('')}</div></section>
+<section class="sec"><div class="hdr"><div><h2>Latest missions</h2></div><a class="btn s" href="#missions">See all ${I('arrow')}</a></div><div class="g">${M.slice(-3).reverse().map(mc).join('')||'<div class="empty">No missions yet — be the first to post one.</div>'}</div></section></div>`},
+missions(){setTimeout(()=>mg(),0);return`<div class="wrap" style="padding-top:38px"><section class="sec"><div class="hdr"><div><h2>Missions</h2><p class="mu">Open the one that fits your skills.</p></div><div class="srch">${I('search')}<input id="q" placeholder="Search title or skill" value="${E(FQ)}" oninput="FQ=this.value;mg()"></div></div><div class="g" id="mg"></div></section></div>`},
+freelancers(){setTimeout(fg,0);return`<div class="wrap" style="padding-top:38px"><section class="sec"><div class="hdr"><div><h2>Freelancers</h2><p class="mu">Everyone who matched or pitched on a mission.</p></div></div><div class="g" id="fg"></div></section>
+<section class="sec pg"><h2>Join as a freelancer</h2><p class="mu" style="margin-bottom:16px">Register your skills and get matched automatically.</p><div class="card f"><div class="two"><label>Full name<input id="fn" placeholder="Ahmed Dev"></label><label>Email<input id="fe" type="email" placeholder="ahmed@dev.tn"></label></div><label>Skills (comma separated)<input id="fs" placeholder="Java, Spring Boot, Docker"></label><button class="btn p" onclick="join()">${I('check')}Create my profile</button></div></section></div>`},
+post(){return`<div class="wrap pg" style="padding-top:38px"><section class="sec"><h2>Post a mission</h2><p class="mu" style="margin-bottom:16px">We match freelancers the moment you publish.</p><div class="card f"><label>Who is hiring?<select id="pc" onchange="$('#nc').hidden=this.value!=='new'">${CL.map(c=>`<option value="${E(c.id)}">${E(c.company||c.name)} — ${E(c.name)}</option>`).join('')}<option value="new">+ New client…</option></select></label>
+<div id="nc" class="f" ${CL.length?'hidden':''}><div class="two"><label>Your name<input id="cn" placeholder="Acme Solutions"></label><label>Email<input id="ce" type="email" placeholder="acme@solutions.tn"></label></div><label>Company<input id="cc" placeholder="Acme Corp"></label></div>
+<label>Mission title<input id="pt" placeholder="Senior Java developer"></label><label>Description<textarea id="pd" rows="4" placeholder="6-month Spring Boot mission…"></textarea></label>
+<div class="two"><label>Budget (TND)<input id="pb" type="number" min="1" placeholder="8000"></label><label>Required skills<input id="ps" placeholder="Java, Docker"></label></div><button class="btn p" onclick="post()">${I('send')}Publish &amp; match</button></div></section></div>`},
+status(){return`<div class="wrap" style="padding-top:38px"><section class="sec"><div class="hdr"><div><h2>Platform status</h2><p class="mu">Live health of every service, refreshed every few seconds.</p></div></div><div class="tiles" id="tl"></div></section></div>`}};
+const SV=[['gateway','api-gateway','HTTP :8080','server'],['mission','mission-service','REST :8081','briefcase'],['matching','matching-service','gRPC :9090','zap'],['payment','payment-service','SOAP :8083','wallet']];
+function tiles(){const t=$('#tl');if(t)t.innerHTML=SV.map(s=>`<div class="card tile"><i class="hd ${HL[s[0]]===null?'':HL[s[0]]?'up':'down'}"></i>${I(s[3])}<div><b>${s[1]}</b><br><span class="mu">${s[2]} · ${HL[s[0]]===null?'checking…':HL[s[0]]?'online':'offline'}</span></div></div>`).join('')}
+function mg(){const q=FQ.toLowerCase(),l=M.filter(m=>!q||(m.title+' '+(m.requiredSkills||[]).join(' ')).toLowerCase().includes(q)).reverse(),g=$('#mg');if(g)g.innerHTML=l.map(mc).join('')||'<div class="empty">No mission found.</div>'}
+async function fg(){const draw=()=>{const g=$('#fg');if(g)g.innerHTML=Object.values(C.fl).map(fc).join('')||'<div class="empty">No freelancer yet — create the first profile below.</div>'};draw();
+ const ps=await Promise.all(M.map(m=>api('GET',`/api/v1/missions/${m.id}/propositions`)));
+ ps.forEach(r=>r.ok&&r.j.forEach(p=>{if(!C.fl[p.freelancerId])C.fl[p.freelancerId]={id:p.freelancerId,name:p.freelancerName||'Freelancer'}}));draw();
+ await Promise.all(Object.keys(C.fl).filter(id=>!C.fl[id].skills).map(async id=>{const r=await api('GET','/api/v1/freelancers/'+id);if(r.ok)C.fl[id]={id,name:r.j.name,email:r.j.email,skills:r.j.skills,rating:r.j.averageRating}}));save();draw()}
+async function join(){const r=await api('POST','/api/v1/freelancers',{name:$('#fn').value.trim(),email:$('#fe').value.trim(),skills:$('#fs').value.split(',').map(s=>s.trim()).filter(Boolean)});
+ if(!r.ok)return toast(err(r),1);const j=r.j;C.fl[j.freelancerId]={id:j.freelancerId,name:j.name,email:j.email,skills:j.skills,rating:j.averageRating};save();toast('Welcome aboard, '+j.name);route()}
+async function post(){let cid=$('#pc').value;
+ if(cid==='new'){const c=await api('POST','/api/v1/clients',{name:$('#cn').value.trim(),email:$('#ce').value.trim(),company:$('#cc').value.trim()});if(!c.ok)return toast(err(c),1);cid=c.j.id}
+ const r=await api('POST','/api/v1/missions',{title:$('#pt').value.trim(),description:$('#pd').value.trim(),budget:+$('#pb').value,clientId:cid,requiredSkills:$('#ps').value.split(',').map(s=>s.trim()).filter(Boolean)});
+ if(!r.ok)return toast(err(r),1);const sg=r.j.suggestedFreelancers||[];C.mm[r.j.id]=sg;sg.forEach(f=>C.fl[f.freelancerId]={id:f.freelancerId,name:f.name,email:f.email,skills:f.skills,rating:f.averageRating});save();
+ toast(`Mission published · ${sg.length} freelancer${sg.length==1?'':'s'} matched`);await load();openM(r.j.id)}
+async function openM(id){const d=$('#dlg');d.innerHTML=X+'<p>Loading…</p>';if(!d.open)d.showModal();
+ const[a,b]=await Promise.all([api('GET','/api/v1/missions/'+id),api('GET',`/api/v1/missions/${id}/propositions`)]);
+ if(!a.ok){d.innerHTML=X+`<p>${E(err(a))}</p>`;return}
+ const m=a.j,ps=b.ok?b.j:[],sg=C.mm[id]||[],fl=Object.values(C.fl);
+ d.innerHTML=X+`<div class="top" style="margin-right:44px"><span class="bd ${E(m.status)}">${lab(m.status)}</span><b class="bg">${N(m.budget)} TND</b></div><h2 style="margin:10px 0">${E(m.title)}</h2><p class="mu">${E(m.description)}</p>${sk(m.requiredSkills)}
+ ${sg.length?`<h4>Matched freelancers</h4>${sg.map(f=>`<div class="sg">${av(f.name)}<div><b>${E(f.name)}</b><br><span class="mu">${E((f.skills||[]).join(', '))}</span></div><span class="bd MATCHED">${Math.round(f.score*(f.score<=1?100:1))}% match</span></div>`).join('')}`:''}
+ <h4>Proposals (${ps.length})</h4>${ps.some(p=>p.status==='PENDING')?`<label class="mu" style="font-size:13px">Payer RIB used if you accept<input id="rib" value="12345678901234567890" style="margin:4px 0 8px"></label>`:''}
+ ${ps.map(p=>`<div class="pr"><div><b>${E(p.freelancerName||p.freelancerId)}</b> <span class="bd ${E(p.status)}">${p.status}</span> ${p.paymentStatus&&p.paymentStatus!=='NONE'?`<span class="bd ${E(p.paymentStatus)}">${lab(p.paymentStatus)}</span>`:''}<p class="mu">${E(p.coverLetter)}</p></div><div class="a"><b>${N(p.amount)} TND</b>${p.status==='PENDING'?`<div style="display:flex;gap:6px"><button class="btn s p" onclick="decide('${E(p.id)}','ACCEPTED','${E(id)}')">${I('check')}Accept</button><button class="btn s g" onclick="decide('${E(p.id)}','REJECTED','${E(id)}')">${I('x')}</button></div>`:''}</div></div>`).join('')||'<p class="mu">No proposal yet.</p>'}
+ ${m.status==='OPEN'?`<h4>Send a proposal</h4>${fl.length?`<div class="f"><div class="two"><label>As<select id="pf">${fl.map(f=>`<option value="${E(f.id)}">${E(f.name)}</option>`).join('')}</select></label><label>Price (TND)<input id="pa" type="number" min="1" value="${Math.round(m.budget*.9)}"></label></div><label>Cover letter<textarea id="pl" rows="3"></textarea></label><button class="btn p" onclick="sendP('${E(id)}')">${I('send')}Send proposal</button></div>`:`<p class="mu">Create a freelancer profile first on the <a href="#freelancers" onclick="$('#dlg').close()" style="color:var(--ac)">Freelancers</a> page.</p>`}`:''}`}
+async function decide(pid,s,mid){const r=await api('PATCH','/api/v1/propositions/'+pid,{status:s,payerRib:s==='ACCEPTED'?($('#rib')||{}).value:undefined});if(!r.ok)return toast(err(r),1);
+ const p=r.j.paymentStatus;toast(s==='REJECTED'?'Proposal declined':p==='PAYMENT_PENDING'?'Accepted · payment service is down, it will retry automatically':'Accepted · payment '+lab(p||'started').toLowerCase());load();openM(mid)}
+async function sendP(mid){const f=$('#pf').value,r=await api('POST',`/api/v1/missions/${mid}/propositions`,{freelancerId:f,freelancerName:C.fl[f].name,amount:+$('#pa').value,coverLetter:$('#pl').value});r.ok?(toast('Proposal sent'),openM(mid)):toast(err(r),1)}
+function route(keep){const v=V[location.hash.slice(1)]?location.hash.slice(1):'home';document.querySelectorAll('.nav a.l').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#app').innerHTML=V[v]();tiles();if(!keep)scrollTo(0,0)}
+async function load(){const[m,c]=await Promise.all([api('GET','/api/v1/missions'),api('GET','/api/v1/clients')]);M=m.ok?m.j:[];CL=c.ok?c.j:[];const v=location.hash.slice(1);if(!v||v==='home'||v==='missions')route(1)}
+async function poll(){await Promise.all(SV.map(async s=>{try{const r=await fetch('/health/'+s[0],{cache:'no-store'});HL[s[0]]=r.ok&&(await r.json()).status==='UP'}catch{HL[s[0]]=false}}));
+ const u=Object.values(HL).filter(Boolean).length;$('#hd').className='hd '+(u===4?'up':u?'part':'down');tiles();if(u!==poll.u){poll.u=u;if(!location.hash.slice(1)||location.hash==='#home')route(1)}}
+addEventListener('hashchange',()=>route());route();load();poll();setInterval(poll,4000);
+</script></body></html>

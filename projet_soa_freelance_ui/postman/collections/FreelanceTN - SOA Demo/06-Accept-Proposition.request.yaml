@@ -1,0 +1,24 @@
+$kind: http-request
+name: '06 – Accept Proposition'
+order: 6000
+method: PATCH
+url: '{{gateway}}/api/v1/propositions/{{propositionId}}'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "ACCEPTED",
+      "payerRib": "12345678901234567890"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.collectionVariables.set('paymentId', body.paymentId);
+      pm.test('status is ACCEPTED', () => pm.expect(body.status).to.equal('ACCEPTED'));
+      pm.test('paymentStatus is COMPLETED', () => pm.expect(body.paymentStatus).to.equal('COMPLETED'));
+      pm.test('paymentId saved', () => pm.expect(body.paymentId).to.not.be.empty);

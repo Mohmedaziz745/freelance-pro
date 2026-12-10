@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package tn.freelance.matching.v1;
+
+option java_package = "tn.freelance.matching.v1";
+option java_multiple_files = true;
+option java_outer_classname = "MatchingProto";
+
+// ─────────────────────────────────────────────
+// Messages
+// ─────────────────────────────────────────────
+
+message MatchRequest {
+  string mission_id            = 1;
+  repeated string required_skills = 2;
+  int32  max_results           = 3;
+  // reserved 4, 5; // reserved for future fields
+}
+
+message FreelancerScore {
+  string freelancer_id   = 1;
+  string name            = 2;
+  string email           = 3;
+  repeated string skills = 4;
+  double score           = 5;
+  double average_rating  = 6;
+}
+
+message MatchResponse {
+  string mission_id                = 1;
+  repeated FreelancerScore results = 2;
+}
+
+message MatchResult {
+  int32           rank       = 1;
+  FreelancerScore freelancer = 2;
+}
+
+message RegisterFreelancerRequest {
+  string name            = 1;
+  string email           = 2;
+  repeated string skills = 3;
+  // reserved 4; // reserved for future optional fields (e.g., bio, location)
+}
+
+message RegisterFreelancerResponse {
+  string freelancer_id = 1;
+  string message       = 2;
+}
+
+message GetFreelancerRequest {
+  string freelancer_id = 1;
+}
+
+message GetFreelancerResponse {
+  string freelancer_id   = 1;
+  string name            = 2;
+  string email           = 3;
+  repeated string skills = 4;
+  double average_rating  = 5;
+}
+
+// ─────────────────────────────────────────────
+// Service definition – v1
+// ─────────────────────────────────────────────
+
+service MatchingService {
+  // Unary: returns top N freelancers ranked by skill-overlap score
+  rpc MatchFreelancers (MatchRequest) returns (MatchResponse);
+
+  // Server streaming: pushes each result as soon as score is computed
+  rpc StreamMatches (MatchRequest) returns (stream MatchResult);
+
+  // Unary: create a freelancer profile
+  rpc RegisterFreelancer (RegisterFreelancerRequest) returns (RegisterFreelancerResponse);
+
+  // Unary: retrieve a freelancer profile by id
+  rpc GetFreelancer (GetFreelancerRequest) returns (GetFreelancerResponse);
+}

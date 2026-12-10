@@ -1,0 +1,23 @@
+$kind: http-request
+name: '01 – Create Client'
+order: 1000
+method: POST
+url: '{{gateway}}/api/v1/clients'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Acme Solutions",
+      "email": "acme@solutions.tn",
+      "company": "Acme Corp"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.collectionVariables.set('clientId', body.id);
+      pm.test('clientId saved', () => pm.expect(body.id).to.not.be.empty);

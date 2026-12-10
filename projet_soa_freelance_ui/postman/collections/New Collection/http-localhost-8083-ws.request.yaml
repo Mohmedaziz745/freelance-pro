@@ -1,0 +1,27 @@
+$kind: http-request
+name: http://localhost:8083/ws
+description: ""
+url: "/api/v1/missions\t"
+method: POST
+headers:
+  Content-Type: text/xml
+  SOAPAction: '""'
+body:
+  type: json
+  content: |-
+    <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                      xmlns:v1="http://freelance.tn/payment/v1">
+       <soapenv:Header/>
+       <soapenv:Body>
+          <v1:InitiatePaymentRequest>
+             <v1:missionId>MISSION-001</v1:missionId>
+             <v1:propositionId>PROP-001</v1:propositionId>
+             <v1:amount>500.00</v1:amount>
+             <v1:currency>TND</v1:currency>
+             <v1:payerRib>12345678901234567890</v1:payerRib>
+             <v1:payeeRib>09876543210987654321</v1:payeeRib>
+             <v1:description>Payment for mission</v1:description>
+          </v1:InitiatePaymentRequest>
+       </soapenv:Body>
+    </soapenv:Envelope>
+order: 3000

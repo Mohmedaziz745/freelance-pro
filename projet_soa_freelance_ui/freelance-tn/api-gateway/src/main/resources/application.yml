@@ -1,0 +1,45 @@
+server:
+  port: ${API_GATEWAY_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        # Mission Service – all business endpoints
+        - id: mission-service
+          uri: http://${MISSION_SERVICE_HOST:mission-service}:${MISSION_SERVICE_PORT:8081}
+          predicates:
+            - Path=/api/v1/**
+          filters:
+            - StripPrefix=0
+
+        # Payment Service SOAP endpoint
+        - id: payment-service-ws
+          uri: http://${PAYMENT_SERVICE_HOST:payment-service}:${PAYMENT_SERVICE_PORT:8083}
+          predicates:
+            - Path=/ws/**
+          filters:
+            - StripPrefix=0
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,gateway
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

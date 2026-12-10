@@ -1,0 +1,18 @@
+$kind: http-request
+name: |
+  http://localhost:8080/api/v1/freelancers
+description: ""
+url: |
+  http://localhost:8080/api/v1/freelancers
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Ahmed Dev",
+      "email": "ahmed@dev.tn",
+      "skills": ["Java", "Spring Boot", "Docker"]
+    }
+order: 1000

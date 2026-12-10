@@ -1,0 +1,24 @@
+$kind: http-request
+name: '08 – Submit Proposition 2'
+order: 8000
+method: POST
+url: '{{gateway}}/api/v1/missions/{{missionId}}/propositions'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "freelancerId": "{{freelancerId2}}",
+      "freelancerName": "Sara Cloud",
+      "amount": 7000,
+      "coverLetter": "Expert Docker Kubernetes"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.collectionVariables.set('propositionId2', body.id);
+      pm.test('propositionId2 saved', () => pm.expect(body.id).to.not.be.empty);
